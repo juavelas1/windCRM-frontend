@@ -15,6 +15,8 @@ export const register = async (data: {
   email: string;
   password: string;
   full_name: string;
+  is_active: boolean;
+  created_at: string;
 }) => {
   return axios.post(`${API}/register`, data);
 };

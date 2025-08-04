@@ -6,12 +6,13 @@ const Register: React.FC = () => {
   const [email, setEmail] = useState('');
   const [fullName, setFullName] = useState('');
   const [password, setPassword] = useState('');
+  const [is_active, setIsActive] = useState(true);
+  const created_at = new Date().toISOString(); // Set current date as created_at
   const navigate = useNavigate();
-
 const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
   try {
-    await register({ email, password, full_name: fullName });
+    await register({ email, password, full_name: fullName, is_active, created_at });
     alert("Registration successful!");
     navigate("/login");
   } catch (err) {
